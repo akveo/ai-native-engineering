@@ -46,6 +46,13 @@ An evidence-led Research–Plan–Implement–Review lifecycle. Study its readin
 checks, durable phase artifacts, and explicit routing of findings back to the
 earliest activity that can resolve them.
 
+### [HumanLayer skills](https://github.com/humanlayer/skills)
+
+HumanLayer's skills, including their Research–Plan–Implement workflow. Study
+how it keeps research objective by turning the task into neutral questions
+about the current system, and how it fits the design steps to the size of the
+change.
+
 ### [BMad Method](https://github.com/bmad-code-org/BMAD-METHOD)
 
 An adaptive framework spanning idea exploration, research, planning, technical

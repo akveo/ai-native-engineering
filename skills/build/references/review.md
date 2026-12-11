@@ -28,6 +28,14 @@ will force, such as where the code goes, what it reuses, how data is stored
 or moved, and what other systems see. Report each one the engineer would
 want to agree on and the design does not settle.
 
+Then check the views. Report each passage that matches one of the cases in
+the design format's Views and has no view, with the view it needs: data
+passing between three or more components, modules moved or rearranged,
+tables added or relinked, who
+can do what across roles, options or rules compared across cases, new
+states, or the order of logic. A missing view is a problem like any other:
+report it even when the report has correctness findings.
+
 Then mark every passage that does not belong:
 
 - the spec retold: a requirement in other words, or listed as the rules the
@@ -37,7 +45,10 @@ Then mark every passage that does not belong:
   module performs, how work is split, and choices left to the plan;
 - facts no decision rests on;
 - code, schemas, interfaces, file inventories, and code names no decision
-  rests on;
+  rests on; pseudocode the design format allows is not code, and the steps
+  it shows are not the plan's work;
+- a view that repeats the prose beside it, or shows more than its decision
+  needs;
 - a "decision" that only adopts what the spec or an existing building block
   already settles.
 

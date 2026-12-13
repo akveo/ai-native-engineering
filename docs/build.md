@@ -79,11 +79,14 @@ one that changes the scope, sends the work back to [Specify](specify.md).
 
 ## The design names the risky choices
 
-Some choices are expensive to get wrong and hard to spot in review: security
+Some choices can be expensive to get wrong or hard to spot in review: security
 and access, data and migrations, external contracts, and building blocks, that
 is, what the change reuses and why anything new is needed. When the change
-touches one of them, the design gives it a line of its own, even when the
-answer is "no change". A project can add its own.
+touches one of them, the design gives it a section of its own, even when the
+answer is "no change". The section opens with that answer and then holds only
+what the engineer must judge, such as wider access or a rollback that is more
+than a revert, not a list of what the change contains. A project can add its
+own.
 
 The design exists so that the engineer can review the approach and approve
 it, and that engineer is its only reader. So it holds only what helps them

@@ -120,7 +120,7 @@ discovery by who owns the decision:
 | A choice the design left to Build | Decide it, and record it in the plan's log |
 | A problem outside the request, such as a pre-existing bug nearby | Keep it out of the change, and defer it in the plan's log |
 | A check that cannot run | When another check proves the task, change the task to use it; when the environment is missing, such as a database, stop for a human |
-| A need the design did not cover: a new dependency or pattern, a schema, contract, or security change; a design decision that does not work | Stop: add the choice to the design and ask for approval again, as in step 3. Finished tasks stay; once approved, update the plan and continue from where Build stopped |
+| A need the design did not cover: a new dependency or pattern, a schema, contract, or security change; a design decision that does not work | Stop: add the choice to the design, remove any assumption it settles, and ask for approval again, as in step 3. Finished tasks stay; once approved, update the plan and continue from where Build stopped |
 | A requirement that is unclear, conflicting, or missing, or work beyond the spec | Stop: the work returns to specifying |
 | A destructive or irreversible action, pushing or publishing, credentials, a failed package install | Stop for a human |
 
@@ -296,8 +296,9 @@ typecheck. They go into the plan's constraints, together with any coding
 standard that clearly concerns a task, so the task gets it right the first
 time.
 
-Every requirement, every design decision, every ADR the design adds, and
-every term the spec settles for the glossary has a task. Each problem found
+Every requirement, every design decision, every ADR the design adds, every
+rule for later features it records, and every term the spec settles for the
+glossary has a task. Each problem found
 outside the request while designing goes into the log as deferred, with
 what it is and where.
 

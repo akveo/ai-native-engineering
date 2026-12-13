@@ -154,7 +154,12 @@ Record a decision only when all three are true:
 2. It would surprise a future reader without context.
 3. It was the result of a real trade-off between genuine alternatives.
 
-Otherwise, keep the decision in the ticket or the code.
+Most decisions fail one of these. Keep their reason where a reader will find
+it: in a comment by the code, or in the docs that describe that part of the
+system.
+
+An exception to an existing ADR, or a consequence of one, is not a new ADR.
+Add it as a line to that ADR.
 
 ## Format
 
@@ -170,6 +175,21 @@ What the context is, what we decided, and why.
 Add a **Considered options** section when the rejected alternatives are worth
 remembering, and a **Consequences** section when the effects are not obvious.
 
+## Writing an ADR
+
+An ADR is read by someone about to change this part of the system. It must be
+easy to read and to understand. Its length follows from what is worth
+keeping: a long ADR is fine when every part of it helps the reader.
+
+- Start with the decision and the reason it rests on.
+- Keep what the reader needs to understand the decision or to change it
+  safely: the constraint behind it, what was rejected and why, and what it
+  commits us to.
+- Leave out what the code, the tests or the ticket already say, and details
+  that go stale: file paths, version numbers, how a test enforces a rule, or
+  every place the decision applies. Link to research instead of retelling it.
+- Say each option and each consequence once, in plain sentences.
+
 ## Rules
 
 - Read the ADRs that concern an area before changing it. If your work
@@ -178,7 +198,8 @@ remembering, and a **Consequences** section when the effects are not obvious.
 - Ship the ADR in the pull request that brings the decision.
 - Do not rewrite an ADR to say something different. Write a new one that names
   the one it replaces, and add a line to the old one that links to the new
-  one.
+  one. Adding an exception or a consequence that leaves the decision as it
+  was is not a rewrite.
 ````
 
 2. Add this section to the agent instructions:

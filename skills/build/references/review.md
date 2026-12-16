@@ -177,13 +177,3 @@ Every reviewer reports findings in the same form:
 Problems in code the change did not touch, and anything a linter or the
 typecheck would catch, are not findings. A review with no findings is a valid
 result; do not report something to appear thorough.
-
-## Validation
-
-Inputs: the findings, the changed and new files, read access to the code.
-
-For each finding, check it against the code and answer: confirmed, not
-confirmed, or uncertain, with the evidence. Try to show that the failure in
-"what goes wrong" actually happens. A finding you cannot confirm is dropped.
-A serious finding that stays uncertain is marked for investigation, not
-dropped.

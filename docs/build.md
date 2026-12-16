@@ -101,14 +101,15 @@ folder, not in the spec, which holds the product.
 
 ## Approval is the handoff
 
-One message asks the engineer to approve the design, including the
-architecture decisions it marks to write. It warns when the change looks too
-big for one pull request, because splitting it is a product decision. Problems
-found outside the request are not part of it: they do not change the
-approach, so Build records them in its plan and lists them when it finishes,
-for the human to follow up. The message ends by making clear that this is
-the last point to change the approach, so the engineer knows when they can
-leave.
+One short message links to the design and asks the engineer to approve it,
+including the architecture decisions it marks to write. It does not retell
+the design, because the engineer reads it in the file. It adds only what the
+design does not hold, such as an open product question, or a warning that the
+change looks too big for one pull request, because splitting it is a product
+decision. Problems found outside the request are not part of it: they do not
+change the approach, so Build records them in its plan and lists them when it
+finishes, for the human to follow up. After approval Build needs nothing more
+from the engineer, so they can leave.
 
 The engineer can change any decision in the reply. Picking an alternative the
 design already lists is approval with that choice. A change that other
@@ -126,10 +127,11 @@ requirement or anything irreversible. A stop with a clear reason is a good
 result. A guess that reaches review is not: it costs a rewrite and hides a
 decision nobody made.
 
-Each task runs in a fresh subagent with only what it needs, so a long build
-does not drown in its own history. The main agent runs every check itself,
-because a subagent's report is not evidence. When the same failure survives
-two fixes, Build tries another approach once, then stops rather than looping.
+Build works through the plan task by task, and runs each task's check before
+it counts as done. The result of each task goes into the plan, so a long build
+can go on when its earlier conversation is gone. When the same failure
+survives two fixes, Build tries another approach once, then stops rather than
+looping.
 
 ## Review the result
 
@@ -142,11 +144,13 @@ spec, the design, and the changes, but not the plan, so they judge the result
 rather than the intention.
 
 A reviewer asked to find problems usually finds some, even in sound work. So
-another subagent confirms each finding against the code before anything is
-fixed. Later rounds review only the fixes, not the whole change again,
-because fresh reviewers always find something new to say and the rounds
-would never settle. Rounds are limited to three, and a serious finding that
-keeps coming back points to a problem in the spec or design, so Build stops.
+Build checks each finding against the code before fixing anything. Because it
+wrote that code, it drops a finding only with proof that the finding is wrong,
+and keeps that proof in the plan's log. Later rounds review only the fixes, not
+the whole change again, because fresh reviewers always find something new to
+say and the rounds would never settle. Rounds are limited to three, and a
+serious finding that keeps coming back points to a problem in the spec or
+design, so Build stops.
 
 ## What Build leaves
 

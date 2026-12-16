@@ -257,19 +257,24 @@ design that is only the summary has nothing to cut: skip the check.
 
 ## 3. Approve
 
-Link to `design.md` and ask for explicit approval in one message. The
-engineer approves the decisions there, and the ADRs they mark, or changes
-any of them.
+Link to `design.md` and ask for explicit approval in one short message. The
+engineer reads the design there, and approves its decisions and the ADRs they
+mark, or changes any of them. So the message does not summarize the approach,
+list or explain decisions, or say how the design was made or checked:
 
-When the change looks too big for one reviewable pull request, say so in the
-message. Build does not split work, because how to split it is a product
-decision: the human decides whether to go on as one pull request or to send
-the work back to specifying to split it.
+> The design is ready: [design.md](.work/42-export/design.md). Approve, and
+> I'll run the rest without you.
 
-End by making clear that this is the last point to change the approach:
-after approval, Build runs the rest alone and stops only when a choice
-belongs to someone else, such as "Approve, and I'll run the rest without
-you."
+Add only what the engineer needs and the design does not hold:
+
+- an open product question, asked as [Asking questions](#asking-questions)
+  describes;
+- that the change looks too big for one reviewable pull request. Build does
+  not split work, because how to split it is a product decision: the human
+  decides whether to go on as one pull request or to send the work back to
+  specifying to split it;
+- when asking again after a change, what changed in the design, in a line or
+  two.
 
 The engineer may change decisions in the reply:
 
@@ -317,45 +322,33 @@ skipped, has little to check: skip the check.
 
 ## 6. Execute the tasks
 
-Run each task in a fresh subagent. It does not receive the whole plan or this
-conversation, only what the task needs:
+Work through the tasks in the plan. For every task:
 
-- the task and the plan's constraints;
-- the `Done:` lines of the tasks it depends on;
-- where to find the spec and the design;
-- for a fix task, the finding it fixes.
-
-Tell each subagent:
-
-- for a behavior change, write the test first, run it, and report the
-  failing output;
 - the numbers of requirements, decisions, and tasks (R9, D3, T2) exist only
   in the spec and Build's working folder, and neither ships with the change.
   Code, comments, tests, and other files the change ships never cite them: a
   comment says the reason in its own words. ADRs and other permanent
   references may be cited where they help;
 - do not commit;
-- make no choice the task does not cover. Report it instead, and you handle
-  it as [When something comes up](#when-something-comes-up) describes.
+- handle a choice the task does not cover as
+  [When something comes up](#when-something-comes-up) describes.
 
-Run tasks in series by default. Run them in parallel only when neither
-depends on the other in the plan, no more than three at a time. When in
-doubt, run in series. Parallel tasks share the working tree, so run their
-checks only once every task in the group has reported back.
+After each task, before starting the next one:
 
-After each task:
-
-1. Run the task's check yourself; do not rely on the subagent's report alone.
-2. Compare the files it changed with the task's `Files:`. A difference is a
+1. Run the task's check.
+2. Compare the files the task changed with its `Files:`. A difference is a
    small plan error to record in the task, or a discovery to handle as
    [When something comes up](#when-something-comes-up) describes.
-3. Mark the task done in the plan, with anything a later task or session
-   would need to know. Record nothing before the result is in.
+3. Read the check's result. Only when it has passed, and before changing any
+   file of the next task, add the task's `Done:` line to `plan.md`, with
+   anything a later task or session would need to know. Never write it in the
+   same command that runs the check: a long build can lose its earlier
+   conversation at any moment, and then only the plan says what is done.
 
 If a failure is still there after two attempts to fix it, a third patch
-will not help. Change the approach: give the subagent more context, use a
-stronger model, or split the task. If it still fails, stop, and say in the
-log what was tried, so a later session does not try it again.
+will not help. Change the approach: gather more context or split the task. If
+it still fails, stop, and say in the log what was tried, so a later session
+does not try it again.
 
 ## 7. Review the result
 
@@ -372,18 +365,19 @@ judges the result rather than the intention.
 ### Validate before fixing
 
 A reviewer asked to find problems usually reports some, even when the work is
-sound. Before fixing anything, a separate subagent checks each finding against
-the code. Drop a finding it cannot confirm. For a serious finding it marks
-uncertain, try to reproduce the failure yourself, ideally with a failing
-test: when it happens, the finding is confirmed; when it does not, record
-the finding in the plan's log as unresolved.
+sound. Before fixing anything, check each finding against the code yourself.
+You wrote that code, so do not wave a finding away: drop it only when you can
+point to what proves it wrong, and record it with that proof in the plan's
+log. When the code does not settle it, try to reproduce the failure, ideally
+with a failing test: when it happens, the finding is confirmed; when it does
+not, record the finding in the log as unresolved.
 
 ### Fix and repeat
 
 Record each round in the plan's log. Fix every confirmed finding, minor ones
-too, as new tasks in fresh subagents, and run the affected checks again. A
-note about code the change did not touch is not a finding: when it matters,
-defer it in the log like any problem outside the request.
+too, as new tasks in the plan, and run the affected checks again. A note
+about code the change did not touch is not a finding: when it matters, defer
+it in the log like any problem outside the request.
 
 The next round reviews only what the fixes changed, with the findings they
 address. Stop when a round confirms no findings. A serious finding that
@@ -396,8 +390,8 @@ design or the requirements are handled as
 
 When the review fixed anything, run the full test suite, lint, and
 typecheck again on the final code. When one fails, fix it as a new task; the
-fix limit in step 6 applies. Then record in the plan's log that Build is
-finished.
+fix limit in step 6 applies. Once you have seen them pass, record in the
+plan's log that Build is finished, in a command of its own.
 
 End with the outcome in a line or two and a link to `design.md`. Then say
 how the change was verified and what was not, such as "not tried in the

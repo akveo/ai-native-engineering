@@ -49,9 +49,9 @@ Spec: where it lives, as a link or a path
   regenerates, or when both need the same running service, such as a
   development server or a database.
 - Put preparatory refactoring first, then the behavior, then the clean-up.
-- No implementation code. Describe the change; the task's subagent writes
-  it. When a task's description grows toward the size of its code, cut it
-  back.
+- No implementation code. Describe the change; the code is written when the
+  task runs. When a task's description grows toward the size of its code, cut
+  it back.
 
 ## Tracking the work
 
@@ -65,6 +65,7 @@ entry:
 
 - `Decided:` a choice the design left to Build, with a short reason.
 - `Deferred:` a problem outside the request, with what it is and where.
+- `Dropped:` a review finding that is wrong, with what proves it.
 - `Unresolved:` a review finding that could be neither confirmed nor
   dropped, with what was tried.
 - `Review round 1: 3 confirmed, fixed; 1 dropped.` Fixes for confirmed

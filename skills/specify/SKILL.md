@@ -101,24 +101,27 @@ and give options for. A question waits for a later round when the answer to
 another open question could change its wording or options, or make it
 unnecessary.
 
-Number each question, give it a short title, and put your recommendation on a
-line of its own. Phrase it as a question that proposes the recommendation, so
-the human can take it with a plain "yes". Use the terms of what users see,
-without code names or how data is loaded. For a real choice, name the
-alternatives and what each would change. Put the questions that matter most
-first. When the evidence supports no recommendation, say so.
+Number each question (Q1, Q2) and write it as a statement of what you
+recommend, in bold, so the human can take it with a plain "yes". Below it, give
+the reason in a sentence or two. For a real choice, add a list under
+"Alternatives:", each with a letter (A, B) and what it would change. Use the
+terms of what users see, without code names or how data is loaded. Put the
+questions that matter most first. When the evidence supports no recommendation,
+say so.
 
-> **Q1. Shipped orders.** Should lines follow the same rule as whole orders,
-> so a line cannot be cancelled once the order has shipped? A shipped order
-> cannot be cancelled today.
+> **Q1. A line cannot be cancelled once its order has shipped.**
 >
-> → Yes.
+> Whole orders already work this way.
 >
-> **Q2. Refund timing.** Should a cancelled line be refunded right away? The
-> request says "credit", which could also mean a credit on the next invoice;
-> that would need changes to invoicing.
+> **Q2. A cancelled line is refunded right away.**
 >
-> → Yes, right away. A credit can be a separate request.
+> The request says "credit", which could also mean a credit on the next
+> invoice. That can be a separate request.
+>
+> Alternatives:
+>
+> - **A.** The amount becomes a credit on the next invoice. This needs changes
+>   to invoicing.
 
 The human can reply to each question by its number. A reply such as "all
 good except 2" accepts the rest.

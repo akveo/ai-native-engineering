@@ -88,16 +88,18 @@ carry:
 Ask in rounds: each round asks every open question that does not wait on the
 answer to another. Open the first round with a frame in one or two sentences:
 the outcome for product questions, the approach for the others. Number each
-question and give it a short title. Put your recommendation on a line of its
-own, and phrase the question so that it proposes the recommendation, so the
-human can take it with a plain "yes". Name the alternatives and what each
-would cost.
+question (Q1, Q2) and write it as a statement of what you recommend, in bold,
+so the human can take it with a plain "yes". Below it, give the reason in a
+sentence or two, then a list under "Alternatives:", each with a letter (A, B)
+and what it would cost.
 
-> **Q1. Exporting an empty report.** Should exporting an empty report produce
-> a file with only the header row? Refusing the export instead would need a
-> new error message.
+> **Q1. Exporting an empty report produces a file with only the header row.**
 >
-> → Yes, a file with only the header row.
+> The file opens as usual and shows that there is no data.
+>
+> Alternatives:
+>
+> - **A.** The export is refused. This needs a new error message.
 
 A reply such as "all good except 2" accepts the rest. The answers go to
 different places:
